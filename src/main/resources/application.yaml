@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: restaurant-api
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 15
+  jwt:
+    secret: ${JWT_SECRET}
+    accessTokenExpiration: 900 #15m
+    refreshTokenExpiration: 604800 #7 days
+#  jpa:
+#    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+
+server:
+  tomcat:
+    threads:
+      max: 30
+      min-spare: 5
+    accept-count: 60
+    max-connections: 500
+
+# -Xms256M -Xmx512M -Xss512k -XX:MaxMetaspaceSize=128M
